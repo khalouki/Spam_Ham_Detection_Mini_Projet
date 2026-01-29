@@ -749,7 +749,7 @@ in the Software without restriction...
 
 ## 👥 Auteurs
 
-- **Votre Nom** - *Travail Initial* - [@github-username](https://github.com)
+- **ABDELKHALK ESSAID** - *Travail Initial* - [@khalouki](https://github.com)
 
 ---
 
@@ -765,7 +765,7 @@ in the Software without restriction...
 
 Pour du support :
 
-- 📧 Email : votre-email@example.com
+- 📧 Email :  abdelkhalkessaid1@gmail.com
 - 💬 Issues : [GitHub Issues](https://github.com/votre-username/spam-detection/issues)
 - 📖 Docs : Voir le dossier `docs/`
 
@@ -782,7 +782,7 @@ Pour du support :
 
 <div align="center">
 
-**Made with ❤️ by [Votre Nom]**
+**Made with ❤️ by ABDELKHALEK ESSAID**
 
 [![GitHub followers](https://img.shields.io/github/followers/votre-username?style=social)](https://github.com/votre-username)
 [![GitHub stars](https://img.shields.io/github/stars/votre-username/spam-detection?style=social)](https://github.com/votre-username/spam-detection)
