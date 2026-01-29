@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 SpamDetector AI - Détection de Spam Avancée</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid #fff;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.85));
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .metric-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .history-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .history-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .spam-badge {
+            animation: slideInRight 0.5s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            align-items: stretch;
+        }
+        
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen flex flex-col">
+        <!-- HEADER -->
+        <header class="bg-black bg-opacity-20 backdrop-blur-md border-b border-white border-opacity-10 sticky top-0 z-50">
+            <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="text-3xl">🚀</div>
+                    <h1 class="text-2xl font-bold text-white">SpamDetector AI</h1>
+                </div>
+                <div class="text-white opacity-80 text-sm">
+                    <i class="fas fa-shield-alt"></i> Protection IA Avancée
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="flex-1 px-4 py-8">
+            <div class="max-w-6xl mx-auto">
+                <!-- TITRE PRINCIPAL -->
+                <div class="text-center mb-12">
+                    <h2 class="text-5xl font-bold text-white mb-4">
+                        Détectez le Spam Temps Réel
+                    </h2>
+                    <p class="text-white opacity-80 text-lg">
+                        Analysez vos messages avec l'intelligence artificielle
+                    </p>
+                </div>
+
+                <!-- MAIN GRID: MESSAGE INPUT AND RESULTS SIDE BY SIDE -->
+                <div class="grid-container mb-8">
+                    <!-- LEFT COLUMN: MESSAGE INPUT -->
+                    <div class="result-card p-8">
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-semibold mb-3">
+                                <i class="fas fa-envelope mr-2"></i>Entrez votre message
+                            </label>
+                            <textarea 
+                                id="messageInput" 
+                                placeholder="Collez votre email ou message ici..."
+                                class="w-full p-4 border-2 border-gray-200 rounded-xl focus:border-purple-500 resize-none"
+                                rows="10"
+                                maxlength="1000"
+                            ></textarea>
+                            <div class="text-right text-sm text-gray-500 mt-2">
+                                <span id="charCount">0</span>/1000
+                            </div>
+                        </div>
+
+                        <button 
+                            id="analyzeBtn"
+                            onclick="analyzeMessage()"
+                            class="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-3 px-6 rounded-xl transition transform duration-200 flex items-center justify-center gap-2"
+                        >
+                            <i class="fas fa-search"></i>
+                            <span id="btnText">Analyser</span>
+                        </button>
+                    </div>
+
+                    <!-- RIGHT COLUMN: RESULTS -->
+                    <div id="resultContainer" class="result-card p-8">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-2xl font-bold text-gray-800">Résultat de l'Analyse</h3>
+                            <div id="resultBadge" class="text-4xl">
+                                <i class="fas fa-chart-line text-gray-300"></i>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6 h-full">
+                            <!-- CLASSIFICATION & CONFIDENCE -->
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <p class="text-gray-600 text-sm mb-2">Classification</p>
+                                    <p id="resultLabel" class="text-2xl font-bold text-gray-800">En attente</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <p class="text-gray-600 text-sm mb-2">Confiance</p>
+                                    <p id="resultConfidence" class="text-2xl font-bold text-gray-800">-</p>
+                                </div>
+                            </div>
+
+                            <!-- SPAM SCORE PROGRESS BAR -->
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-sm font-semibold text-gray-700">Score SPAM</span>
+                                    <span id="scorePercent" class="text-sm font-bold text-purple-600">0%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <!-- RESULT MESSAGE -->
+                            <div id="resultMessageBox" class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                                <p id="resultMessage" class="text-blue-800 text-sm">
+                                    Entrez un message et cliquez sur "Analyser" pour obtenir les résultats.
+                                </p>
+                            </div>
+
+                            <!-- MODEL METRICS -->
+                            <div class="mt-4">
+                                <h4 class="text-lg font-semibold text-gray-700 mb-3">Text</h4>
+                                <div class="grid grid-cols-2 gap-3">
+                                <p id="clean_message" class="text-blue-800 text-sm">
+                                </p> 
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+               
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="bg-black bg-opacity-20 backdrop-blur-md border-t border-white border-opacity-10 text-white text-center py-4">
+            <p class="opacity-70">
+                <i class="fas fa-lock"></i> Détecteur de Spam IA | Traitement sécurisé en local
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        let history = [];
+
+        const messageInput = document.getElementById('messageInput');
+        messageInput.addEventListener('input', function() {
+            document.getElementById('charCount').textContent = this.value.length;
+        });
+
+        async function analyzeMessage() {
+            const message = document.getElementById('messageInput').value.trim();
+
+            if (!message) {
+                alert('⚠️ Veuillez entrer un message!');
+                return;
+            }
+
+            const btn = document.getElementById('analyzeBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<div class="spinner"></div> <span>Analyse en cours...</span>';
+
+            try {
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ message: message })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Erreur lors de l\'analyse');
+                }
+
+                const data = await response.json();
+                displayResult(data);
+                
+                document.getElementById('messageInput').value = '';
+                document.getElementById('charCount').textContent = '0';
+
+            } catch (error) {
+                alert('❌ Erreur: ' + error.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-search"></i> <span>Analyser</span>';
+            }
+        }
+
+        function displayResult(data) {
+            const badge = document.getElementById('resultBadge');
+            const label = document.getElementById('resultLabel');
+            const confidence = document.getElementById('resultConfidence');
+            const message = document.getElementById('resultMessage');
+            const messageBox = document.getElementById('resultMessageBox');
+            const scorePercent = document.getElementById('scorePercent');
+            const progressFill = document.getElementById('progressFill');
+            const clean_mes=document.getElementById('clean_message');
+            const isSpam = data.is_spam;
+            const conf = (data.confidence * 100).toFixed(2);
+
+            if (isSpam) {
+                badge.innerHTML = '<i class="fas fa-exclamation-triangle text-red-500"></i>';
+                label.textContent = 'SPAM';
+                label.className = 'text-2xl font-bold text-red-600';
+                message.innerHTML = `<strong>⚠️ Attention!</strong> Ce message a été identifié comme SPAM avec ${conf}% de certitude.`;
+                messageBox.className = 'bg-red-50 border-l-4 border-red-500 p-4 rounded';
+                message.className = 'text-red-800 text-sm';
+            } else {
+                badge.innerHTML = '<i class="fas fa-check-circle text-green-500"></i>';
+                label.textContent = 'HAM (Légitime)';
+                label.className = 'text-2xl font-bold text-green-600';
+                message.innerHTML = `<strong>✅ Sécurisé!</strong> Ce message semble légitime (${conf}% SPAM).`;
+                messageBox.className = 'bg-green-50 border-l-4 border-green-500 p-4 rounded';
+                message.className = 'text-green-800 text-sm';
+            }
+
+            confidence.textContent = conf + '%';
+            scorePercent.textContent = conf + '%';
+            progressFill.style.width = conf + '%';
+            clean_mes.textContent = data.clean_message;
+            // Add animation to the result container
+            const resultContainer = document.getElementById('resultContainer');
+            resultContainer.classList.add('spam-badge');
+            setTimeout(() => {
+                resultContainer.classList.remove('spam-badge');
+            }, 500);
+        }
+
+    
+
+        document.getElementById('analyzeBtn').addEventListener('touchend', function(e) {
+            e.preventDefault();
+            analyzeMessage();
+        });
+    </script>
+</body>
+</html>
